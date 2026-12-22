@@ -1,0 +1,82 @@
+{
+  "roles": [
+    {
+      "company": "KeyType S.r.l.",
+      "title": "Python Backend Developer — ERP & System Integration",
+      "start": "2025-06",
+      "end": "2026-10",
+      "place": "Naples, Italy",
+      "highlights": [
+        "Designed connector architectures for six external platforms (Infocar, Ricambi Pro, Ovoko, Qricambi, Kromeda, eBay) over REST and SOAP, with JWT and OAuth2 authentication.",
+        "Built automated pipelines that sync catalogues, prices, stock, orders and vehicle compatibility data.",
+        "Backend in Python (OOP, Odoo ORM) and frontend in JavaScript/OWL; integrated the WhatsApp Business API and SMS/OTP verification.",
+        "Ran development, staging and production environments with Docker, Coolify and Linux; migrated PostgreSQL 15 → 18; wrote and maintained the technical documentation."
+      ],
+      "tags": ["Python", "Odoo", "REST", "SOAP", "OAuth2", "PostgreSQL", "Docker"]
+    },
+    {
+      "company": "SCAPP",
+      "title": "Python Backend Developer — REST APIs & Financial Systems",
+      "start": "2023-11",
+      "end": "2026-04",
+      "place": "Freelance, remote",
+      "highlights": [
+        "Designed and built REST APIs between internal applications, external services and third-party platforms.",
+        "Integrated government and regulatory services, automating the data exchange with them.",
+        "Optimised PostgreSQL queries, built scheduled data-sync jobs, administered Linux servers and handled deployments."
+      ],
+      "tags": ["Python", "REST", "PostgreSQL", "Linux", "Fintech"]
+    },
+    {
+      "company": "AI Lab",
+      "title": "Data Engineer — ETL Pipelines for AI",
+      "start": "2024-02",
+      "end": "2024-08",
+      "place": "Freelance, remote",
+      "highlights": [
+        "Built ETL pipelines that collected AI training data from 70+ websites and REST APIs, one Scrapy project per source.",
+        "Rendered JavaScript-heavy sites with Splash and Playwright, including clicking through pages and bootstrapping session and CSRF cookies before crawling.",
+        "Merged Georgian and English versions of the same page into one bilingual record (e.g. forbes.ge, matsne.gov.ge).",
+        "Downloaded books and PDFs at scale (e.g. sa.gov.ge), and pulled data straight from sites' JSON APIs instead of parsing HTML where possible.",
+        "Wrote crawlers for dictionaries and word lists, quiz and Q&A pages, and news archives, with URL hashing to skip duplicates across runs."
+      ],
+      "tags": ["Scrapy", "Playwright", "Splash", "Selenium", "ETL", "Data cleaning"]
+    },
+    {
+      "company": "RWS Tech",
+      "title": "Python / Odoo Developer",
+      "start": "2025-01",
+      "end": "2025-04",
+      "place": "Naples, Italy",
+      "highlights": [
+        "Built ERP modules in Python with Italian localisation."
+      ],
+      "tags": ["Python", "Odoo", "Italian localisation"]
+    },
+    {
+      "company": "Competitoor",
+      "title": "Web Scraping Developer",
+      "start": "2023-10",
+      "end": "2024-02",
+      "place": "Freelance, remote",
+      "highlights": [
+        "Built scalable crawlers with Scrapy and Playwright for e-commerce price monitoring, with robust error handling.",
+        "Worked with rotating-proxy and custom-header middlewares, and with price and currency parsing across many shop layouts."
+      ],
+      "tags": ["Scrapy", "Playwright", "Proxies", "Price parsing"]
+    },
+    {
+      "company": "Internships",
+      "title": "Making Science · Unilab (Ilia State University) · Innosoft",
+      "start": "2021",
+      "end": "2023",
+      "place": "Georgia",
+      "highlights": [
+        "Making Science: data engineering on Google Cloud Platform.",
+        "Unilab: REST APIs with Flask, PostgreSQL and Docker.",
+        "Innosoft: Odoo modules."
+      ],
+      "tags": ["GCP", "Flask", "PostgreSQL", "Docker", "Odoo"]
+    }
+  ]
+}

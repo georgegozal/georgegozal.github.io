@@ -1,0 +1,35 @@
+{
+  "name": "Giorgi Gozalishvili",
+  "headline": "Python Backend Developer",
+  "focus": "System Integration & Data",
+  "bio": "I build REST APIs, system integrations and ETL pipelines for production applications in ERP, fintech, automotive and e-commerce. Four years of Python with Flask, FastAPI, PostgreSQL, Docker and Linux — plus large-scale web scraping with Scrapy and Playwright.",
+  "location": "Naples area, Italy",
+  "availability": {
+    "openToWork": true,
+    "text": "Open to work · on-site, hybrid or remote"
+  },
+  "links": {
+    "github": "https://github.com/georgegozal",
+    "linkedin": "https://www.linkedin.com/in/giorgi-gozalishvili/"
+  },
+  "cvs": [
+    { "label": "Download CV", "note": "Python Developer · Italian", "file": "static/cv/CV_Giorgi_Gozalishvili_Python_Developer.pdf" },
+    { "label": "Odoo CV", "note": "Odoo Developer · Italian", "file": "static/cv/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" }
+  ],
+  "contact": {
+    "formspreeId": null
+  },
+  "languages": [
+    { "name": "Georgian", "level": "Native" },
+    { "name": "Italian", "level": "B2" },
+    { "name": "English", "level": "B2" },
+    { "name": "Russian", "level": "B1" }
+  ],
+  "certifications": [
+    { "title": "Intro to SQL", "issuer": "Kaggle", "year": 2023, "url": "https://www.kaggle.com/learn/certification/georgegozal/intro-to-sql" },
+    { "title": "Complete Python Bootcamp", "issuer": "Udemy", "year": 2022, "url": "https://www.udemy.com/certificate/UC-20f7be06-35ab-4c2b-9a2b-43f89a0b0bef/" },
+    { "title": "Crash Course on Python", "issuer": "Google", "year": 2021, "url": "https://www.coursera.org/account/accomplishments/verify/NB3EUNK5PCF6" },
+    { "title": "Python (Basic)", "issuer": "HackerRank", "year": 2021, "url": null },
+    { "title": "Python, SQL, Git, Pandas", "issuer": "Codecademy", "year": 2021, "url": null }
+  ]
+}

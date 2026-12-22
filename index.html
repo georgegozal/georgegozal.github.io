@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Giorgi Gozalishvili — Python Backend Developer</title>
+  <meta name="description" content="Giorgi Gozalishvili — Python backend developer: REST APIs, system integration, ETL pipelines and web scraping. Naples area, Italy.">
+  <meta property="og:title" content="Giorgi Gozalishvili — Python Backend Developer">
+  <meta property="og:description" content="Python backend developer: REST APIs, system integration, ETL pipelines and web scraping.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/bootstrap.min.css">
+  <link rel="stylesheet" href="static/css/site.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Giorgi Gozalishvili</a>
+      <ul class="nav-links">
+        <li><a href="index.html" data-nav="home">Home</a></li>
+        <li><a href="projects.html" data-nav="projects">Projects</a></li>
+        <li><a href="experience.html" data-nav="experience">Experience</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero">
+    <div class="container">
+      <p class="badge-open" id="availability" hidden></p>
+      <h1 id="name">Giorgi Gozalishvili</h1>
+      <p class="hero-role"><span id="headline">Python Backend Developer</span> <span class="sep">|</span> <span id="focus">System Integration &amp; Data</span></p>
+      <p class="hero-bio" id="bio"></p>
+      <p class="hero-meta" id="location"></p>
+      <div class="hero-actions" id="hero-actions"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured projects</h2>
+          <a href="projects.html" class="link-more">All projects →</a>
+        </div>
+        <div class="row g-4" id="featured"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="row g-4" id="skills"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Recent experience</h2>
+          <a href="experience.html" class="link-more">Full experience →</a>
+        </div>
+        <div id="recent-roles" class="row g-4"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <h2>Languages</h2>
+            <ul class="lang-list" id="languages"></ul>
+          </div>
+          <div class="col-lg-7">
+            <h2>Certificates</h2>
+            <p class="cert-line" id="certificates"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <h2>Contact</h2>
+        <div id="contact-body"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>&copy; <span id="year"></span> Giorgi Gozalishvili</span>
+      <span>
+        <a href="https://github.com/georgegozal" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/giorgi-gozalishvili/" target="_blank" rel="noopener">LinkedIn</a>
+      </span>
+    </div>
+  </footer>
+  <script src="static/js/main.js"></script>
+  <script src="static/js/index.js"></script>
+</body>
+</html>
