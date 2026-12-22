@@ -127,3 +127,4 @@ div.card-cover { display: flex; align-items: center; justify-content: center; co
   .project-card { transition: none; }
   .project-card:hover { transform: none; }
 }
+.role-summary { max-width: 52rem; margin-bottom: .6rem; }

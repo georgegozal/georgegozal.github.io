@@ -25,7 +25,8 @@ The words used here (Project, Role, Featured project, Category…) are defined i
   "category": "web",
   "featured": false,
   "summary": "One sentence: what it is and who it is for.",
-  "approach": ["How it solves the problem, one point per line."],
+  "features": ["What it does, one point per line."],
+  "approach": ["How it is built and why, one point per line."],
   "stats": ["Short facts or numbers"],
   "tech": ["Flask", "PostgreSQL"],
   "images": ["my-app-1.jpg"],
@@ -47,7 +48,7 @@ Only your own work goes in Projects. Work for employers and clients goes in `exp
 - **Open-to-work badge:** set `availability.openToWork` to `false` to hide it.
 - **CVs:** `static/cv/`. These are public copies with phone and email removed. Never put the originals here.
 - **Skills:** `data/skills.json`.
-- **Roles:** `data/experience.json`. Dates are `YYYY-MM` (or `YYYY`); `"end": null` means the role is current.
+- **Roles:** `data/experience.json`. Each role has a one-line `summary` and `highlights`; `type` is e.g. `Full-time` or `Internship`. Dates are `YYYY-MM` (or `YYYY`); `"end": null` means the role is current.
 
 ## Contact form
 

@@ -118,7 +118,7 @@ function renderRecentRoles(data) {
       '<p class="role-dates">' + esc(formatYM(r.start)) + ' – ' + esc(formatYM(r.end)) + '</p>' +
       '<h3>' + esc(r.company) + '</h3>' +
       '<p class="role-title">' + esc(r.title) + '</p>' +
-      '<p class="small mb-0">' + esc(r.highlights[0]) + '</p>' +
+      '<p class="small mb-0">' + esc(r.summary || r.highlights[0]) + '</p>' +
     '</div></div>';
   }).join('');
 }

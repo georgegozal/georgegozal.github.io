@@ -1,8 +1,17 @@
 {
   "categories": [
-    { "id": "web", "label": "Web apps & APIs" },
-    { "id": "scraping", "label": "Scraping & data" },
-    { "id": "tools", "label": "Desktop & DevOps tools" }
+    {
+      "id": "web",
+      "label": "Web apps & APIs"
+    },
+    {
+      "id": "scraping",
+      "label": "Scraping & data"
+    },
+    {
+      "id": "tools",
+      "label": "Desktop & DevOps tools"
+    }
   ],
   "projects": [
     {
@@ -10,17 +19,41 @@
       "title": "Flask Movies",
       "category": "web",
       "featured": true,
-      "summary": "A self-hosted video platform: upload films and series, watch them in several languages, keep personal lists and pick up where you left off.",
-      "approach": [
-        "Uploads are handed to a background worker that prepares them for playback with ffmpeg, so the web process never blocks on video work.",
-        "A film stays visible only to admins until the worker has finished with it.",
-        "Extra soundtracks in other languages can be added later from an audio file or a whole video, of which only the sound is kept.",
-        "Viewing progress is remembered per user profile, or by cookie for visitors who are not logged in.",
-        "Runs with Docker Compose; database changes go through migrations."
+      "summary": "A self-hosted streaming platform for films and series: upload, stream in several languages, keep watchlists and pick up where you left off.",
+      "features": [
+        "A catalogue of films and series (seasons and episodes), with genres, actors, search and pagination.",
+        "Streaming in the browser, with soundtracks in several languages for the same film.",
+        "Accounts with a profile, a personal watchlist and collections, and comments on each film.",
+        "Playback resumes where you stopped — saved to your profile, or in a cookie for visitors who are not logged in.",
+        "An admin panel to manage films, series, actors, genres, comments and soundtracks."
       ],
-      "stats": ["Multi-language audio", "Background worker", "Docker Compose"],
-      "tech": ["Flask", "SQLAlchemy", "ffmpeg", "Docker", "Jinja", "Bootstrap"],
-      "images": ["flask-movies-1.jpg"],
+      "approach": [
+        "Uploads go to a separate background worker that uses ffmpeg to package them for HLS streaming (H.264 video, AAC audio), so the web process never blocks on hours of video work.",
+        "A film stays visible only to admins until the worker has finished; failed jobs can be retried from the page.",
+        "Extra soundtracks can be added later from an audio file, or from a whole video of which only the sound is kept, while the film stays watchable.",
+        "Finished videos are stored in a library folder per title; a CLI command renames them after a title is corrected.",
+        "PostgreSQL in production and SQLite in development, with Flask-Migrate migrations, Flask-Admin and Flask-Login.",
+        "Runs with Docker Compose behind gunicorn and nginx, with images for both x86 and ARM; covered by a pytest suite."
+      ],
+      "stats": [
+        "HLS streaming",
+        "Multi-language audio",
+        "Background worker",
+        "Docker · x86 & ARM"
+      ],
+      "tech": [
+        "Flask",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "ffmpeg",
+        "HLS",
+        "Docker",
+        "nginx",
+        "pytest"
+      ],
+      "images": [
+        "flask-movies-1.jpg"
+      ],
       "code": null
     },
     {
@@ -28,18 +61,43 @@
       "title": "Shopping Tracker",
       "category": "web",
       "featured": true,
-      "summary": "A household shopping app: what you bought, where and for how much, measured against what you planned to buy each month.",
-      "approach": [
-        "Products are permanent; progress, spending and what is left to buy are computed per month from the purchases, so earlier months can be reviewed at any time.",
-        "Each purchase stores the total paid; the unit price is derived from it.",
-        "Monthly reports of where the money went, and a CSV export for spreadsheets.",
-        "Ships as a Flask site and as an installable PWA for the phone.",
-        "Single-user and local-first: it listens only on the computer it runs on."
+      "summary": "A household shopping app — what you bought, where and for how much, measured against what you planned to buy each month. Built as a Flask app and as an offline phone app.",
+      "features": [
+        "Products you buy again and again, each with an optional monthly target.",
+        "Purchases: what you paid, how much, where and when, with a note.",
+        "Progress towards each target this month, and a list of what is still to buy.",
+        "Shops and websites you buy from, and monthly reports of where the money went — earlier months too.",
+        "CSV export of a month, for spreadsheets."
       ],
-      "stats": ["Monthly targets", "Spending reports", "CSV export", "PWA"],
-      "tech": ["Flask", "SQLite", "SQLAlchemy", "Flask-Migrate", "PWA"],
-      "images": ["shopping-tracker-1.jpg", "shopping-tracker-2.jpg", "shopping-tracker-3.jpg", "shopping-tracker-4.jpg"],
-      "imageNote": "Screenshots use made-up demo data. The interface is in Georgian.",
+      "approach": [
+        "Products are permanent; progress, spending and what is left to buy are computed per month from the purchases, so any earlier month can be reviewed.",
+        "Each purchase stores the total paid; the unit price is derived from it.",
+        "The Flask app uses SQLite with Flask-Migrate migrations; it is single-user and local-first, so it listens only on the computer it runs on.",
+        "The phone version is a separate offline-first PWA in Vue and TypeScript, with SQLite running in the browser, light/dark/AMOLED themes, backups, and the interface in Georgian, English and Italian.",
+        "Data from the Flask app can be moved over to the phone app."
+      ],
+      "stats": [
+        "Monthly targets",
+        "Spending reports",
+        "CSV export",
+        "Offline PWA"
+      ],
+      "tech": [
+        "Flask",
+        "SQLite",
+        "SQLAlchemy",
+        "Flask-Migrate",
+        "Vue",
+        "TypeScript",
+        "PWA"
+      ],
+      "images": [
+        "shopping-tracker-1.jpg",
+        "shopping-tracker-2.jpg",
+        "shopping-tracker-3.jpg",
+        "shopping-tracker-4.jpg"
+      ],
+      "imageNote": "Screenshots use made-up demo data. The Flask interface is in Georgian; the last image is the phone app.",
       "code": null
     },
     {
@@ -48,14 +106,32 @@
       "category": "web",
       "featured": true,
       "summary": "A web app and JSON API over about 8,300 Georgian recipes, with search by title and by ingredients.",
-      "approach": [
-        "The recipes were collected from gemrielia.ge by a Scrapy spider that reads the sitemap, then calls the site's own JSON API with a CSRF token instead of parsing HTML.",
-        "Ingredient search returns only the recipes that contain every ingredient picked.",
-        "A read-only JSON API for recipes and ingredients, with user registration and login over JWT.",
-        "SQLite in development, PostgreSQL in production; the dataset loads with a single CLI command."
+      "features": [
+        "Browse recipes page by page or by category.",
+        "Search recipes by title.",
+        "Find recipes by ingredients: pick one or more and get the recipes that contain all of them.",
+        "A read-only JSON API for recipes and ingredients.",
+        "User registration and login."
       ],
-      "stats": ["~8,300 recipes", "JSON API", "JWT auth"],
-      "tech": ["Flask", "PostgreSQL", "JWT", "Scrapy", "Docker"],
+      "approach": [
+        "The recipes were collected from gemrielia.ge with Scrapy: the spider reads the sitemap, then calls the site's own JSON API with a CSRF token instead of parsing HTML.",
+        "The dataset ships with the repository and loads into the database with a single CLI command.",
+        "Authentication uses JSON Web Tokens.",
+        "SQLite in development, PostgreSQL in production; Dockerised."
+      ],
+      "stats": [
+        "~8,300 recipes",
+        "Ingredient search",
+        "JSON API",
+        "JWT auth"
+      ],
+      "tech": [
+        "Flask",
+        "PostgreSQL",
+        "JWT",
+        "Scrapy",
+        "Docker"
+      ],
       "images": [],
       "code": null
     },
@@ -64,16 +140,34 @@
       "title": "scrapy-crawler",
       "category": "scraping",
       "featured": true,
-      "summary": "A production-oriented crawler that scrapes a list of websites truly in parallel, one process per domain.",
+      "summary": "A production-oriented crawler that scrapes a list of websites truly in parallel — one process per domain — and collects every URL it finds.",
+      "features": [
+        "Takes a CSV of websites and crawls them all at once.",
+        "Discovers links and pagination on each site and writes every URL found to one CSV per domain.",
+        "Can also save the HTML of each page.",
+        "Optional headless-browser mode for JavaScript-heavy sites.",
+        "Interrupted crawls resume where they stopped."
+      ],
       "approach": [
         "An orchestrator starts a separate scrapy crawl process per domain, each with its own reactor and full concurrency budget, so domains never compete for the same request pool.",
-        "AutoThrottle adapts the rate to each server's latency instead of using a fixed delay.",
-        "Optional Playwright mode for JavaScript-heavy sites.",
-        "Cross-run deduplication with a Redis Bloom filter, falling back to in-memory sets when Redis is off.",
-        "URLs are buffered and flushed to CSV in batches under a file lock; every batch has its own job directory, so interrupted crawls resume."
+        "AutoThrottle adapts the request rate to each server's latency instead of using a fixed delay.",
+        "Cross-run, cross-process deduplication with a Redis Bloom filter — about 120 MB of RAM for 100 million URLs — falling back to in-memory sets when Redis is off.",
+        "URLs are buffered in memory and flushed to CSV in batches under a file lock, so parallel processes never corrupt the output.",
+        "Rotating user agents, and a separate Scrapy job directory per batch for pause and resume.",
+        "Every Scrapy setting is documented in one file; Redis Stack runs from Docker Compose."
       ],
-      "stats": ["1 process per domain", "~120 MB RAM to dedup 100M URLs", "Pause / resume"],
-      "tech": ["Scrapy", "Playwright", "Redis", "Docker Compose"],
+      "stats": [
+        "1 process per domain",
+        "~120 MB RAM to dedup 100M URLs",
+        "Pause / resume"
+      ],
+      "tech": [
+        "Python",
+        "Scrapy",
+        "Playwright",
+        "Redis",
+        "Docker Compose"
+      ],
       "images": [],
       "code": null
     },
@@ -82,16 +176,34 @@
       "title": "Deployer",
       "category": "tools",
       "featured": true,
-      "summary": "A small self-hosted deploy control plane — Coolify's job, deliberately lighter. CI pushes an image; Deployer swaps it into the running service.",
-      "approach": [
-        "Deploys an image to a running Docker Compose service, verifies that what came up is what was asked for, and rolls back from its own recorded history.",
-        "Adopts what is already running without changing it, and can convert a plain docker run container into Compose.",
-        "Routes hostnames through a swappable proxy: Caddy with automatic HTTPS, or nginx.",
-        "Takes deploys from CI over an HMAC-signed webhook; everything in the UI is also a token-protected JSON API.",
+      "summary": "A small self-hosted deploy control plane — Coolify's job, deliberately lighter. CI pushes an image; Deployer swaps it into the running service and can roll it back.",
+      "features": [
+        "Deploys an image to a running Docker Compose service and checks that what came up is what was asked for.",
+        "Rolls back from its own recorded deploy history.",
+        "Adopts stacks and containers that are already running without changing them, and converts a plain docker run container into Compose.",
+        "Creates new stacks from a form or from a pasted compose file, and edits and redeploys existing ones.",
+        "Routes hostnames to apps and connects apps to each other across Compose networks.",
         "Backs up and restores its own database while running."
       ],
-      "stats": ["Rollback from history", "HMAC-signed webhooks", "Caddy or nginx"],
-      "tech": ["Python", "Docker", "Docker Compose", "Caddy", "Nginx"],
+      "approach": [
+        "Works on what already runs: nothing has to be rebuilt and no labels added to anyone's compose file.",
+        "Every deploy is watched for a few seconds after start-up, so a crash-loop counts as a failure even for images without a health check.",
+        "The proxy is swappable: Caddy with automatic HTTPS, or nginx.",
+        "CI triggers deploys over an HMAC-signed webhook; everything in the UI is also a token-protected JSON API.",
+        "Its limits are written down rather than discovered later: it does not build images, manage DNS or create credentials, and runs on one host for now."
+      ],
+      "stats": [
+        "Rollback from history",
+        "HMAC-signed webhooks",
+        "Caddy or nginx"
+      ],
+      "tech": [
+        "Python",
+        "Docker",
+        "Docker Compose",
+        "Caddy",
+        "nginx"
+      ],
       "images": [],
       "code": null
     },
@@ -100,16 +212,34 @@
       "title": "DockPilot",
       "category": "tools",
       "featured": true,
-      "summary": "A lightweight Docker Desktop replacement for macOS and Linux: containers, images, volumes and networks in a native GUI, with no Electron and no account.",
-      "approach": [
-        "Talks to the Docker daemon through the Docker SDK; on macOS it runs on Colima.",
-        "Groups containers by Compose project, with actions per group.",
-        "Streams logs, opens a terminal in a container, and sets restart policies and memory limits from a right-click menu.",
-        "Also has a CLI."
+      "summary": "A lightweight Docker Desktop replacement for macOS and Linux: containers, images, volumes and networks in a native GUI — no Electron, no account.",
+      "features": [
+        "Containers with live status and ports: start, stop, restart, pause, remove and rename; set restart policies and memory limits.",
+        "Containers grouped by Compose project, with actions per group.",
+        "Images, volumes and networks: pull, create, inspect, remove and prune.",
+        "Streaming logs with search, an interactive shell inside any container, and live CPU, memory and network graphs.",
+        "A JSON inspector with syntax highlighting, a tray icon and open-at-login.",
+        "A command-line interface for the same actions."
       ],
-      "stats": ["Native, no Electron", "macOS & Linux"],
-      "tech": ["Python", "PyQt6", "Docker SDK"],
-      "images": ["dockpilot-1.jpg"],
+      "approach": [
+        "Talks to the Docker daemon through the Docker SDK for Python; on macOS it starts and stops Colima for you, and can do so headless from the terminal.",
+        "On Linux it connects straight to the Docker daemon and uses the system's icon theme.",
+        "Closing the window hides it to the tray, so Docker keeps running in the background."
+      ],
+      "stats": [
+        "Native, no Electron",
+        "macOS & Linux",
+        "GUI + CLI"
+      ],
+      "tech": [
+        "Python",
+        "PyQt6",
+        "Docker SDK",
+        "Colima"
+      ],
+      "images": [
+        "dockpilot-1.jpg"
+      ],
       "note": "Built with AI coding tools; I set the feature set, architecture and UI.",
       "code": "https://github.com/georgegozal/dockpilot"
     },
@@ -118,14 +248,34 @@
       "title": "SSHelf",
       "category": "tools",
       "featured": false,
-      "summary": "A cross-platform SSH connection manager with a tabbed terminal, SFTP browser and port forwarding.",
-      "approach": [
-        "Passwords are kept in the operating system's keychain, never in the app's own files.",
-        "Tabbed terminal sessions, an SFTP file browser and port forwarding in one window."
+      "summary": "A cross-platform SSH connection manager with a tabbed terminal, SFTP browser, port forwarding and key management.",
+      "features": [
+        "Connections in groups, with per-connection keys, jump hosts, startup commands, colour tags and notes; import from ~/.ssh/config.",
+        "A multi-tab terminal with split panes, full xterm-256color support, search, session logging and auto-reconnect.",
+        "A command palette, saved command snippets and 13 terminal colour themes.",
+        "A built-in SFTP browser that reuses the open SSH session.",
+        "Local and remote port forwarding that starts with the session.",
+        "SSH key generation (ed25519, ECDSA, RSA)."
       ],
-      "stats": ["System keychain", "SFTP", "Port forwarding"],
-      "tech": ["Python", "PyQt6", "Paramiko"],
-      "images": ["sshelf-1.jpg"],
+      "approach": [
+        "Passwords are kept in the operating system's keychain via keyring, never written to disk in plain text.",
+        "SSH and SFTP run on Paramiko; the terminal follows the window size with dynamic PTY resizing."
+      ],
+      "stats": [
+        "System keychain",
+        "SFTP",
+        "Port forwarding",
+        "Split panes"
+      ],
+      "tech": [
+        "Python",
+        "PyQt6",
+        "Paramiko",
+        "keyring"
+      ],
+      "images": [
+        "sshelf-1.jpg"
+      ],
       "note": "Built with AI coding tools; I set the feature set, architecture and UI.",
       "code": "https://github.com/georgegozal/sshelf"
     },
@@ -135,13 +285,29 @@
       "category": "tools",
       "featured": false,
       "summary": "A keyboard-friendly file manager for macOS and Linux, inspired by Thunar and PCManFM.",
-      "approach": [
-        "Dual-pane mode, tabs and full keyboard shortcuts.",
+      "features": [
+        "Icon and detail views, hidden files, inline filtering and a sidebar of places and mounted devices.",
+        "Tabs and a dual-pane split view.",
+        "Copy, cut, paste, rename, bulk rename, trash and new files or folders — all on keyboard shortcuts.",
         "An embedded terminal and SMB connections."
       ],
-      "stats": ["Dual pane", "Embedded terminal", "SMB"],
-      "tech": ["Python", "PyQt6"],
-      "images": ["macfm-1.jpg"],
+      "approach": [
+        "The embedded terminal is a real PTY rendered with pyte; when you cd in the terminal, the file view follows (OSC 7).",
+        "Back, forward and up buttons with full history, and an address bar that takes any path."
+      ],
+      "stats": [
+        "Dual pane",
+        "Embedded terminal",
+        "SMB"
+      ],
+      "tech": [
+        "Python",
+        "PyQt6",
+        "pyte"
+      ],
+      "images": [
+        "macfm-1.jpg"
+      ],
       "note": "Built with AI coding tools; I set the feature set, architecture and UI.",
       "code": "https://github.com/georgegozal/macfm"
     },
@@ -150,12 +316,27 @@
       "title": "Flask Books API",
       "category": "web",
       "featured": false,
-      "summary": "A REST API for a book catalogue, protected with JSON Web Tokens.",
-      "approach": [
-        "Resource-style REST endpoints with JWT authentication."
+      "summary": "A REST API where users register, log in and manage their own books, protected with JSON Web Tokens.",
+      "features": [
+        "User registration and authentication.",
+        "Create, read, update and delete books.",
+        "Download links for books, for authenticated users only."
       ],
-      "stats": ["REST", "JWT"],
-      "tech": ["Flask", "REST", "JWT"],
+      "approach": [
+        "Endpoints are secured with JWT.",
+        "Configured through environment variables and packaged as a Docker image."
+      ],
+      "stats": [
+        "REST",
+        "JWT",
+        "Docker image"
+      ],
+      "tech": [
+        "Flask",
+        "REST",
+        "JWT",
+        "Docker"
+      ],
       "images": [],
       "code": "https://github.com/georgegozal/flask_books_api"
     }

@@ -1,82 +1,141 @@
 {
   "roles": [
     {
-      "company": "KeyType S.r.l.",
-      "title": "Python Backend Developer — ERP & System Integration",
+      "company": "KeyType",
+      "title": "Python Backend Developer | ERP & API Integration Specialist",
+      "type": "Full-time",
       "start": "2025-06",
       "end": "2026-10",
       "place": "Naples, Italy",
+      "summary": "Python backend development on Odoo Enterprise for automotive-parts and e-commerce businesses: integrating external platforms, automating business processes and keeping product, stock and order data in sync.",
       "highlights": [
-        "Designed connector architectures for six external platforms (Infocar, Ricambi Pro, Ovoko, Qricambi, Kromeda, eBay) over REST and SOAP, with JWT and OAuth2 authentication.",
-        "Built automated pipelines that sync catalogues, prices, stock, orders and vehicle compatibility data.",
-        "Backend in Python (OOP, Odoo ORM) and frontend in JavaScript/OWL; integrated the WhatsApp Business API and SMS/OTP verification.",
-        "Ran development, staging and production environments with Docker, Coolify and Linux; migrated PostgreSQL 15 → 18; wrote and maintained the technical documentation."
+        "Designed and built connectors with a Connector/Bind architecture for six external platforms — Infocar, Ricambi Pro, Ovoko, Qricambi, Kromeda and eBay — over REST and SOAP.",
+        "Implemented automated import and sync of product catalogues, prices, stock availability, orders and vehicle-compatibility data.",
+        "Developed custom Python modules, business logic and workflows with the Odoo ORM, PostgreSQL and XML/QWeb, plus JavaScript/OWL on the frontend.",
+        "Integrated external services over REST, SOAP and XML-RPC with JWT and OAuth2 authentication, including the WhatsApp Business API and SMS/OTP verification.",
+        "Automated order handling, inventory and spare-parts distribution, cutting manual work and tightening the integration between platforms.",
+        "Set up and ran Docker environments and Linux infrastructure for backend applications and related services; migrated PostgreSQL 15 → 18.",
+        "Deployed and maintained applications on Odoo.sh and client servers, using Coolify to manage services.",
+        "Managed development, staging and production environments with a focus on stability and reliable integrations; wrote and maintained the technical documentation."
       ],
-      "tags": ["Python", "Odoo", "REST", "SOAP", "OAuth2", "PostgreSQL", "Docker"]
+      "tags": ["Python", "Odoo Enterprise", "REST", "SOAP", "XML-RPC", "OAuth2", "PostgreSQL", "Docker", "Odoo.sh", "Coolify"]
     },
     {
       "company": "SCAPP",
-      "title": "Python Backend Developer — REST APIs & Financial Systems",
+      "title": "Python Backend Developer | Odoo & Financial Systems Integration",
+      "type": "Full-time",
       "start": "2023-11",
       "end": "2026-04",
-      "place": "Freelance, remote",
+      "place": "Georgia (hybrid), then remote from Italy",
+      "summary": "Python backend development and ERP integration for a microfinance company, focused on process automation, integration with external and government services, and data management.",
       "highlights": [
-        "Designed and built REST APIs between internal applications, external services and third-party platforms.",
-        "Integrated government and regulatory services, automating the data exchange with them.",
-        "Optimised PostgreSQL queries, built scheduled data-sync jobs, administered Linux servers and handled deployments."
+        "Developed and maintained custom Python modules on Odoo ERP for the company's microcredit business processes.",
+        "Integrated government and regulatory services into the company's systems, automating data exchange and operational workflows.",
+        "Designed and built REST APIs connecting internal applications, external services and third-party platforms.",
+        "Optimised PostgreSQL queries and database operations to improve backend performance.",
+        "Built and maintained automated, scheduled jobs for processing and synchronising data.",
+        "Administered Linux servers, configured application environments and handled deployments."
       ],
-      "tags": ["Python", "REST", "PostgreSQL", "Linux", "Fintech"]
-    },
-    {
-      "company": "AI Lab",
-      "title": "Data Engineer — ETL Pipelines for AI",
-      "start": "2024-02",
-      "end": "2024-08",
-      "place": "Freelance, remote",
-      "highlights": [
-        "Built ETL pipelines that collected AI training data from 70+ websites and REST APIs, one Scrapy project per source.",
-        "Rendered JavaScript-heavy sites with Splash and Playwright, including clicking through pages and bootstrapping session and CSRF cookies before crawling.",
-        "Merged Georgian and English versions of the same page into one bilingual record (e.g. forbes.ge, matsne.gov.ge).",
-        "Downloaded books and PDFs at scale (e.g. sa.gov.ge), and pulled data straight from sites' JSON APIs instead of parsing HTML where possible.",
-        "Wrote crawlers for dictionaries and word lists, quiz and Q&A pages, and news archives, with URL hashing to skip duplicates across runs."
-      ],
-      "tags": ["Scrapy", "Playwright", "Splash", "Selenium", "ETL", "Data cleaning"]
+      "tags": ["Python", "Odoo", "REST", "PostgreSQL", "Linux", "Fintech"]
     },
     {
       "company": "RWS Tech",
-      "title": "Python / Odoo Developer",
+      "title": "Python / Odoo Developer | ERP Customization",
+      "type": "Full-time",
       "start": "2025-01",
       "end": "2025-04",
       "place": "Naples, Italy",
+      "summary": "A short-term engagement developing and customising Odoo ERP for Italian companies.",
       "highlights": [
-        "Built ERP modules in Python with Italian localisation."
+        "Developed and maintained custom modules with Python, the Odoo ORM and XML.",
+        "Customised models, views and business logic to fit the ERP to each company's processes.",
+        "Implemented Italian localisation and tax-compliance adjustments.",
+        "Configured Odoo environments and supported deployment and maintenance."
       ],
       "tags": ["Python", "Odoo", "Italian localisation"]
     },
     {
+      "company": "AI Lab",
+      "title": "Data Engineer / AI Data Pipeline Developer",
+      "type": "Full-time",
+      "start": "2024-02",
+      "end": "2024-08",
+      "place": "Georgia (hybrid)",
+      "summary": "Data collection and ETL pipelines that built training datasets for AI models from more than 70 websites, APIs and online sources.",
+      "highlights": [
+        "Built advanced scraping applications with Scrapy, Playwright and Selenium, one Scrapy project per source, collecting data from 70+ websites and REST APIs.",
+        "Designed custom middlewares for JavaScript-heavy sites, rendering pages with Splash and Playwright, clicking through pages and bootstrapping session and CSRF cookies before crawling.",
+        "Merged Georgian and English versions of the same page into one bilingual record (e.g. forbes.ge, matsne.gov.ge).",
+        "Built pipelines for bulk download and processing of books and documents (e.g. sa.gov.ge), and pulled data straight from sites' JSON APIs instead of parsing HTML where possible.",
+        "Wrote crawlers for dictionaries and word lists, quiz and Q&A pages and news archives, with URL hashing to skip duplicates across runs.",
+        "Cleaned, structured and formatted the collected data into AI training datasets.",
+        "Maintained and scaled existing scrapers and data-collection workflows."
+      ],
+      "tags": ["Scrapy", "Playwright", "Selenium", "Splash", "ETL", "Data cleaning"]
+    },
+    {
       "company": "Competitoor",
-      "title": "Web Scraping Developer",
+      "title": "Python / Web Scraping Developer",
+      "type": "Full-time",
       "start": "2023-10",
       "end": "2024-02",
-      "place": "Freelance, remote",
+      "place": "Remote, Italy",
+      "summary": "Crawlers for e-commerce price monitoring across many online shops.",
       "highlights": [
-        "Built scalable crawlers with Scrapy and Playwright for e-commerce price monitoring, with robust error handling.",
+        "Developed and maintained automated crawlers and scrapers with Scrapy and Playwright, optimising data extraction across many websites.",
+        "Built scalable, efficient solutions adapted to each site's structure and complexity.",
+        "Implemented robust error handling that significantly reduced downtime and data inaccuracies in large-scale scraping.",
         "Worked with rotating-proxy and custom-header middlewares, and with price and currency parsing across many shop layouts."
       ],
       "tags": ["Scrapy", "Playwright", "Proxies", "Price parsing"]
     },
     {
-      "company": "Internships",
-      "title": "Making Science · Unilab (Ilia State University) · Innosoft",
-      "start": "2021",
-      "end": "2023",
-      "place": "Georgia",
+      "company": "Making Science",
+      "title": "Data Engineering Intern | Google Cloud Platform",
+      "type": "Internship",
+      "start": "2023-02",
+      "end": "2023-05",
+      "place": "Tbilisi, Georgia",
+      "summary": "A data-engineering internship managing, transforming and processing data on Google Cloud Platform.",
       "highlights": [
-        "Making Science: data engineering on Google Cloud Platform.",
-        "Unilab: REST APIs with Flask, PostgreSQL and Docker.",
-        "Innosoft: Odoo modules."
+        "Processed, transformed and modelled structured and unstructured data.",
+        "Designed and managed databases for efficient storage and access.",
+        "Used Google Cloud Platform services for storage, processing and data pipelines.",
+        "Supported the development and maintenance of automated data-processing workflows in the cloud."
       ],
-      "tags": ["GCP", "Flask", "PostgreSQL", "Docker", "Odoo"]
+      "tags": ["GCP", "Data pipelines", "SQL"]
+    },
+    {
+      "company": "Unilab — Ilia State University Cyber Laboratory",
+      "title": "Python Backend Developer Intern | Flask",
+      "type": "Internship",
+      "start": "2022-06",
+      "end": "2022-10",
+      "place": "Georgia (hybrid)",
+      "summary": "A hands-on backend internship building web applications and REST APIs with Python and Flask.",
+      "highlights": [
+        "Developed REST APIs and backend applications with Python and Flask.",
+        "Designed and managed relational PostgreSQL databases.",
+        "Containerised the applications with Docker.",
+        "Tested, debugged and fixed backend applications."
+      ],
+      "tags": ["Flask", "PostgreSQL", "Docker", "REST"]
+    },
+    {
+      "company": "Innosoft",
+      "title": "Odoo / Python Developer Intern",
+      "type": "Internship",
+      "start": "2021-11",
+      "end": "2022-02",
+      "place": "Remote, Georgia",
+      "summary": "An ERP development internship customising Odoo with Python and XML.",
+      "highlights": [
+        "Developed and customised Odoo modules with Python and XML.",
+        "Configured and changed models, views and business workflows.",
+        "Used the Odoo ORM for data handling and business logic.",
+        "Supported maintenance and customisation of ERP features."
+      ],
+      "tags": ["Odoo", "Python", "XML"]
     }
   ]
 }

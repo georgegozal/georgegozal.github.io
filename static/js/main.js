@@ -98,6 +98,12 @@ function projectCard(p, categoryLabel) {
   );
 }
 
+function bulletSection(heading, items) {
+  if (!items || !items.length) return '';
+  return '<h3>' + esc(heading) + '</h3>' +
+    '<ul class="approach">' + items.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
+}
+
 function projectDetail(p) {
   const imgs = (p.images || []).map(function (src) {
     return '<a href="static/img/projects/' + esc(src) + '" target="_blank" rel="noopener">' +
@@ -113,8 +119,8 @@ function projectDetail(p) {
     (p.stats && p.stats.length ? '<div class="stats">' + tags(p.stats, 'chip-stat') + '</div>' : '') +
     (imgs ? '<div class="gallery">' + imgs + '</div>' : '') +
     (p.imageNote ? '<p class="small text-muted">' + esc(p.imageNote) + '</p>' : '') +
-    '<h3>Approach</h3>' +
-    '<ul class="approach">' + (p.approach || []).map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>' +
+    bulletSection('What it does', p.features) +
+    bulletSection('How it’s built', p.approach) +
     '<div class="project-tags mb-3">' + tags(p.tech) + '</div>' +
     (p.note ? '<p class="small text-muted">' + esc(p.note) + '</p>' : '') +
     '<p class="mb-0">' +

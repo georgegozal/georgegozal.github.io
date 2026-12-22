@@ -1,9 +1,71 @@
 {
   "groups": [
-    { "name": "Backend & APIs", "skills": ["Python", "Flask", "FastAPI", "REST", "SOAP", "XML-RPC", "JWT", "OAuth2", "Webhooks", "SQLAlchemy"] },
-    { "name": "Data & Scraping", "skills": ["Scrapy", "Playwright", "Selenium", "Splash", "ETL pipelines", "Pandas", "Rotating proxies", "Redis"] },
-    { "name": "Databases", "skills": ["PostgreSQL", "MySQL", "SQLite", "Query optimisation", "Migrations"] },
-    { "name": "DevOps", "skills": ["Docker", "Docker Compose", "Linux", "Nginx", "Caddy", "Coolify", "GCP", "Git", "GitLab"] },
-    { "name": "ERP & Frontend", "skills": ["Odoo 11–19", "Odoo ORM", "OWL", "JavaScript", "PyQt6"] }
+    {
+      "name": "Backend & APIs",
+      "skills": [
+        "Python",
+        "Flask",
+        "FastAPI",
+        "REST",
+        "SOAP",
+        "XML-RPC",
+        "JWT",
+        "OAuth2",
+        "Webhooks",
+        "SQLAlchemy",
+        "Flask-RESTful",
+        "SQL"
+      ]
+    },
+    {
+      "name": "Data & Scraping",
+      "skills": [
+        "Scrapy",
+        "Playwright",
+        "Selenium",
+        "Splash",
+        "ETL pipelines",
+        "Pandas",
+        "Rotating proxies",
+        "Redis",
+        "BeautifulSoup"
+      ]
+    },
+    {
+      "name": "Databases",
+      "skills": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "Query optimisation",
+        "Migrations"
+      ]
+    },
+    {
+      "name": "DevOps",
+      "skills": [
+        "Docker",
+        "Docker Compose",
+        "Linux",
+        "Nginx",
+        "Caddy",
+        "Coolify",
+        "GCP",
+        "Git",
+        "GitLab"
+      ]
+    },
+    {
+      "name": "ERP & Frontend",
+      "skills": [
+        "Odoo 11–19",
+        "Odoo ORM",
+        "OWL",
+        "JavaScript",
+        "PyQt6",
+        "XML/QWeb",
+        "Odoo.sh"
+      ]
+    }
   ]
 }
