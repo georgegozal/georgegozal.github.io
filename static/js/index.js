@@ -36,10 +36,13 @@ function renderLanguagesAndCerts(profile) {
   }).join('');
 
   document.getElementById('certificates').innerHTML = (profile.certifications || []).map(function (c) {
-    const label = esc(c.issuer) + ' — ' + esc(c.title) + ' (' + esc(c.year) + ')';
     const url = safeUrl(c.url);
-    return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + label + '</a>' : label;
-  }).join(' · ');
+    const title = url
+      ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(c.title) + '</a>'
+      : esc(c.title);
+    return '<li><span>' + title + ' <span class="text-muted">· ' + esc(c.issuer) + '</span></span>' +
+      '<span class="text-muted">' + esc(c.year) + '</span></li>';
+  }).join('');
 }
 
 function renderContact(profile) {
