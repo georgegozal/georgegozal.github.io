@@ -63,7 +63,7 @@ Then open http://localhost:8000. Opening the HTML files directly from disk does 
 
 ## Security
 
-- Every page sets a Content Security Policy that only allows the site's own scripts, styles and images, and forms that post to Formspree.
+- Every page sets a Content Security Policy that only allows the site's own scripts, styles and images, and lets only the contact form talk to Formspree.
 - Content from the JSON files is HTML-escaped before it is shown, and links must be `http(s)` or local paths.
 - No email address, phone number, API key or client code is stored in this repo. Everything here is public.
 

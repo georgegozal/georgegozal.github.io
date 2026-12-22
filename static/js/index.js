@@ -67,9 +67,42 @@ function renderContact(profile) {
           '<textarea class="form-control" id="cf-message" name="message" rows="5" required maxlength="5000"></textarea></div>' +
         /* Honeypot: bots fill it in, people never see it. */
         '<input type="text" name="_gotcha" class="d-none" tabindex="-1" autocomplete="off">' +
-        '<div class="col-12"><button class="btn btn-primary" type="submit">Send</button></div>' +
+        '<div class="col-12 d-flex align-items-center gap-3 flex-wrap">' +
+          '<button class="btn btn-primary" type="submit">Send</button>' +
+          '<p class="form-status mb-0" role="status" aria-live="polite"></p>' +
+        '</div>' +
       '</div>' +
     '</form>';
+  enhanceContactForm(body.querySelector('form'));
+}
+
+/* Send in the background so the visitor stays on the page. If anything goes
+   wrong, fall back to a normal form post, which always reaches Formspree. */
+function enhanceContactForm(form) {
+  const status = form.querySelector('.form-status');
+  const button = form.querySelector('button[type="submit"]');
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    status.className = 'form-status mb-0 text-muted';
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('Formspree answered ' + res.status);
+      form.reset();
+      status.className = 'form-status mb-0 text-success';
+      status.textContent = 'Thanks! Your message was sent — I’ll reply by email.';
+      button.disabled = false;
+    } catch (err) {
+      console.warn('Background send failed, posting the form normally:', err);
+      HTMLFormElement.prototype.submit.call(form);
+    }
+  });
 }
 
 function renderSkills(data) {
