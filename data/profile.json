@@ -17,7 +17,7 @@
     { "label": "Odoo CV", "note": "Odoo Developer · Italian", "file": "static/cv/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" }
   ],
   "contact": {
-    "formspreeId": null
+    "formspreeId": "xljnoeor"
   },
   "languages": [
     { "name": "Georgian", "level": "Native" },
