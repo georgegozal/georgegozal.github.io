@@ -21,7 +21,7 @@
       "featured": true,
       "summary": "A website and booking system for psychotherapy practices, built on Odoo 19 Community: patients find a therapist, book a free time and meet online or in person.",
       "features": [
-        "Public therapist profiles, with filters by specialisation, language and online or in person.",
+        "Public therapist profiles, with filters by specialisation, approach (such as CBT), language and online or in person.",
         "Booking without an account: pick a free time and confirm by email while it is held for 15 minutes.",
         "Patients move or cancel through a private link; reminders 48 and 3 hours before ask if they will attend.",
         "Online sessions by Google Meet or Odoo's own video.",
@@ -29,21 +29,21 @@
         "A dashboard inside Odoo where staff start: therapists see today's sessions, the next 7 days and what is unpaid; managers see new applications, unsettled months and the practice's totals.",
         "A calmer back office for both roles: only the menus they need, in the colours and fonts of Mist.",
         "Website, emails and back office in English, Georgian and Italian.",
-        "Ready-made website styles: Mist, shown here, is the default, with more to come."
+        "Six ready-made website styles, chosen in the settings: Mist (the default), Linen, Moss, Clay, Lavender and Meadow."
       ],
       "approach": [
         "Five modules (base, booking, billing, website, dashboard) on top of OCA's resource_booking, which handles calendar conflicts.",
         "Record rules let therapists see only their own patients and appointments; managers see all.",
         "The dashboard is an OWL component that reads its data as the logged-in user, so the same record rules apply; managers get counts there, never patient names. Administrators keep standard Odoo.",
-        "Mist ships with the website module and every further style is its own add-on; a style changes the look, never how the site works.",
+        "Mist ships with the website module and each of the other five styles is its own add-on: CSS, fonts and pictures over the same templates, so a style changes the look and layout, never how the site works.",
         "Links in emails change nothing when opened, only when a button is pressed, so email scanners can't cancel a visit.",
-        "Docker Compose setup and about 470 automated tests."
+        "Docker Compose setup and about 480 automated tests."
       ],
       "stats": [
         "Odoo 19 Community",
         "3 languages",
-        "~470 tests",
-        "Multiple styles"
+        "~480 tests",
+        "6 website styles"
       ],
       "tech": [
         "Python",
@@ -65,9 +65,12 @@
         "odoo-therapy-6.jpg",
         "odoo-therapy-7.jpg",
         "odoo-therapy-8.jpg",
-        "odoo-therapy-9.jpg"
+        "odoo-therapy-9.jpg",
+        "odoo-therapy-10.jpg",
+        "odoo-therapy-11.jpg",
+        "odoo-therapy-12.jpg"
       ],
-      "imageNote": "Design previews of the website in the Mist style and of the back office, with made-up people and numbers. More styles are on the way.",
+      "imageNote": "Design previews with made-up people and numbers: the home page in Mist, Linen, Moss and Clay, more pages in Mist, then the back office.",
       "code": null
     },
     {
