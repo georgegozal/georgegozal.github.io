@@ -15,6 +15,53 @@
   ],
   "projects": [
     {
+      "slug": "odoo-therapy",
+      "title": "Odoo Therapy",
+      "category": "web",
+      "featured": true,
+      "summary": "A website and booking system for psychotherapy practices, built on Odoo 19 Community: patients find a therapist, book a free time and meet online or in person.",
+      "features": [
+        "Public therapist profiles, with filters by specialisation, language and online or in person.",
+        "Booking without an account: pick a free time and confirm by email while it is held for 15 minutes.",
+        "Patients move or cancel through a private link; reminders 48 and 3 hours before ask if they will attend.",
+        "Online sessions by Google Meet or Odoo's own video.",
+        "Paid appointments, the practice fee and monthly totals per therapist.",
+        "Website, emails and back office in English, Georgian and Italian.",
+        "Ready-made website styles: Mist, shown here, is the default, with more to come."
+      ],
+      "approach": [
+        "Four modules (base, booking, billing, website) on top of OCA's resource_booking, which handles calendar conflicts.",
+        "Record rules let therapists see only their own patients and appointments; managers see all.",
+        "Mist ships with the website module and every further style is its own add-on; a style changes the look, never how the site works.",
+        "Links in emails change nothing when opened, only when a button is pressed, so email scanners can't cancel a visit.",
+        "Docker Compose setup and about 450 automated tests."
+      ],
+      "stats": [
+        "Odoo 19 Community",
+        "3 languages",
+        "~450 tests",
+        "Multiple styles"
+      ],
+      "tech": [
+        "Python",
+        "Odoo 19",
+        "PostgreSQL",
+        "QWeb",
+        "JavaScript",
+        "SCSS",
+        "Docker",
+        "Google Calendar"
+      ],
+      "images": [
+        "odoo-therapy-1.jpg",
+        "odoo-therapy-2.jpg",
+        "odoo-therapy-3.jpg",
+        "odoo-therapy-4.jpg"
+      ],
+      "imageNote": "Design previews of the Mist style, with made-up therapists and prices. More styles are on the way.",
+      "code": null
+    },
+    {
       "slug": "flask-movies",
       "title": "Flask Movies",
       "category": "web",
@@ -104,7 +151,7 @@
       "slug": "flask-recipes",
       "title": "Flask Recipes",
       "category": "web",
-      "featured": true,
+      "featured": false,
       "summary": "A web app and JSON API over about 8,300 Georgian recipes, with search by title and by ingredients.",
       "features": [
         "Browse recipes page by page or by category.",
