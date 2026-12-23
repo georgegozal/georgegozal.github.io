@@ -26,20 +26,23 @@
         "Patients move or cancel through a private link; reminders 48 and 3 hours before ask if they will attend.",
         "Online sessions by Google Meet or Odoo's own video.",
         "Paid appointments, the practice fee and monthly totals per therapist.",
+        "A dashboard inside Odoo where staff start: therapists see today's sessions, the next 7 days and what is unpaid; managers see new applications, unsettled months and the practice's totals.",
+        "A calmer back office for both roles: only the menus they need, in the colours and fonts of Mist.",
         "Website, emails and back office in English, Georgian and Italian.",
         "Ready-made website styles: Mist, shown here, is the default, with more to come."
       ],
       "approach": [
-        "Four modules (base, booking, billing, website) on top of OCA's resource_booking, which handles calendar conflicts.",
+        "Five modules (base, booking, billing, website, dashboard) on top of OCA's resource_booking, which handles calendar conflicts.",
         "Record rules let therapists see only their own patients and appointments; managers see all.",
+        "The dashboard is an OWL component that reads its data as the logged-in user, so the same record rules apply; managers get counts there, never patient names. Administrators keep standard Odoo.",
         "Mist ships with the website module and every further style is its own add-on; a style changes the look, never how the site works.",
         "Links in emails change nothing when opened, only when a button is pressed, so email scanners can't cancel a visit.",
-        "Docker Compose setup and about 450 automated tests."
+        "Docker Compose setup and about 470 automated tests."
       ],
       "stats": [
         "Odoo 19 Community",
         "3 languages",
-        "~450 tests",
+        "~470 tests",
         "Multiple styles"
       ],
       "tech": [
@@ -48,6 +51,7 @@
         "PostgreSQL",
         "QWeb",
         "JavaScript",
+        "OWL",
         "SCSS",
         "Docker",
         "Google Calendar"
@@ -56,9 +60,14 @@
         "odoo-therapy-1.jpg",
         "odoo-therapy-2.jpg",
         "odoo-therapy-3.jpg",
-        "odoo-therapy-4.jpg"
+        "odoo-therapy-4.jpg",
+        "odoo-therapy-5.jpg",
+        "odoo-therapy-6.jpg",
+        "odoo-therapy-7.jpg",
+        "odoo-therapy-8.jpg",
+        "odoo-therapy-9.jpg"
       ],
-      "imageNote": "Design previews of the Mist style, with made-up therapists and prices. More styles are on the way.",
+      "imageNote": "Design previews of the website in the Mist style and of the back office, with made-up people and numbers. More styles are on the way.",
       "code": null
     },
     {
