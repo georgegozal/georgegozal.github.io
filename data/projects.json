@@ -78,26 +78,29 @@
       "title": "Flask Movies",
       "category": "web",
       "featured": true,
-      "summary": "A self-hosted streaming platform for films and series: upload, stream in several languages, keep watchlists and pick up where you left off.",
+      "summary": "A self-hosted streaming site for family and friends: upload films and series, watch them in several languages, keep collections and pick up where you left off.",
       "features": [
-        "A catalogue of films and series (seasons and episodes), with genres, actors, search and pagination.",
-        "Streaming in the browser, with soundtracks in several languages for the same film.",
-        "Accounts with a profile, a personal watchlist and collections, and comments on each film.",
-        "Playback resumes where you stopped — saved to your profile, or in a cookie for visitors who are not logged in.",
-        "An admin panel to manage films, series, actors, genres, comments and soundtracks."
+        "Films and series with English and Georgian titles, IMDb ratings, genres and actors, and a search that suggests titles as you type.",
+        "A dark design for desktop and phone: rows of posters with a quick preview card, and a series page with season tabs and an episode list.",
+        "Switch the language of the sound during playback; the choice is remembered.",
+        "Playback resumes where you stopped: on any device with an account, in the same browser without one.",
+        "A watchlist and your own collections, comments on films, and downloads as a normal MP4 in the chosen language.",
+        "Play videos from a folder on your own computer; the files are never sent to the site.",
+        "Admins add and edit titles, archive or delete them, manage soundtracks, and line up a sound that comes too early or too late while hearing the result."
       ],
       "approach": [
-        "Uploads go to a separate background worker that uses ffmpeg to package them for HLS streaming (H.264 video, AAC audio), so the web process never blocks on hours of video work.",
-        "A film stays visible only to admins until the worker has finished; failed jobs can be retried from the page.",
-        "Extra soundtracks can be added later from an audio file, or from a whole video of which only the sound is kept, while the film stays watchable.",
-        "Finished videos are stored in a library folder per title; a CLI command renames them after a title is corrected.",
+        "Uploads go to a separate background worker that uses ffmpeg to prepare them for the browser, so the web process never blocks on hours of video work.",
+        "A new film stays visible only to admins until the worker has finished; failed jobs can be retried from the page.",
+        "Each film is one ordinary MP4 that also plays outside the site. Every extra language is only a small audio file next to it, and HLS playlists tie them together, so the picture is never stored twice.",
+        "Extra soundtracks come from an audio file, or from another copy of the film of which only the sound is kept, while the film stays watchable.",
+        "Access rules live in one place, and a new page is closed until it is listed there.",
         "PostgreSQL in production and SQLite in development, with Flask-Migrate migrations, Flask-Admin and Flask-Login.",
-        "Runs with Docker Compose behind gunicorn and nginx, with images for both x86 and ARM; covered by a pytest suite."
+        "Runs with Docker Compose behind gunicorn and nginx, with images for both x86 and ARM; more than 360 pytest tests run on every push."
       ],
       "stats": [
         "HLS streaming",
         "Multi-language audio",
-        "Background worker",
+        "360+ tests",
         "Docker · x86 & ARM"
       ],
       "tech": [
@@ -111,8 +114,17 @@
         "pytest"
       ],
       "images": [
-        "flask-movies-1.jpg"
+        "flask-movies-1.jpg",
+        "flask-movies-2.jpg",
+        "flask-movies-3.jpg",
+        "flask-movies-4.jpg",
+        "flask-movies-5.jpg",
+        "flask-movies-6.jpg",
+        "flask-movies-7.jpg",
+        "flask-movies-8.jpg",
+        "flask-movies-9.jpg"
       ],
+      "imageNote": "Screenshots from a demo copy with sample accounts and comments; a still poster stands in for the film.",
       "code": null
     },
     {
