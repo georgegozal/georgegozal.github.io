@@ -96,6 +96,28 @@ div.card-cover { display: flex; align-items: center; justify-content: center; co
 .gallery img { width: 100%; border: 1px solid var(--line); border-radius: 8px; }
 .approach li { margin-bottom: .4rem; }
 
+/* ---------- Screenshot viewer ---------- */
+.gallery a { cursor: zoom-in; }
+#image-viewer { border: 0; padding: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: #080c14; color: #fff; overflow: hidden; }
+#image-viewer::backdrop { background: none; }
+.viewer-stage { display: flex; align-items: center; justify-content: center; height: 100%; padding: 3.5rem 4.5rem 1.5rem; }
+.viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.viewer-count { position: absolute; top: 1rem; left: 1.25rem; font-variant-numeric: tabular-nums; }
+.viewer-btn { position: absolute; width: 44px; height: 44px; display: grid; place-items: center; padding: 0 0 .2rem; border: 0; border-radius: 50%; background: #2b3444; color: #fff; font-size: 1.75rem; line-height: 1; }
+.viewer-btn:hover { background: var(--accent); }
+.viewer-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.viewer-close { top: .4rem; right: .75rem; }
+.viewer-prev, .viewer-next { top: calc(50% - 22px); }
+.viewer-prev { left: .75rem; }
+.viewer-next { right: .75rem; }
+.single .viewer-prev, .single .viewer-next, .single .viewer-count { display: none; }
+@media (max-width: 700px) {
+  .viewer-stage { padding: 3.5rem .5rem 4.5rem; }
+  .viewer-prev, .viewer-next { top: auto; bottom: 1rem; }
+  .viewer-prev { left: calc(50% - 60px); }
+  .viewer-next { right: calc(50% - 60px); }
+}
+
 /* ---------- Skills, roles, languages ---------- */
 .skill-group { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem; height: 100%; }
 .skill-group h3 { font-size: 1rem; font-weight: 700; margin-bottom: .75rem; }

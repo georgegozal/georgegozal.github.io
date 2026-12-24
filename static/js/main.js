@@ -131,6 +131,73 @@ function projectDetail(p) {
   );
 }
 
+/* Screenshots open on top of the project, with arrows, keys and swipes to go through them.
+   They stay normal links, so Ctrl+click still opens one in a new tab. */
+function createImageViewer() {
+  const viewer = document.createElement('dialog');
+  viewer.id = 'image-viewer';
+  viewer.setAttribute('aria-label', 'Screenshots');
+  viewer.innerHTML =
+    '<div class="viewer-stage"><img alt=""></div>' +
+    '<span class="viewer-count" aria-live="polite"></span>' +
+    '<button type="button" class="viewer-btn viewer-close" data-close aria-label="Close">×</button>' +
+    '<button type="button" class="viewer-btn viewer-prev" data-step="-1" aria-label="Previous screenshot">‹</button>' +
+    '<button type="button" class="viewer-btn viewer-next" data-step="1" aria-label="Next screenshot">›</button>';
+  document.body.appendChild(viewer);
+  const img = viewer.querySelector('img');
+  const count = viewer.querySelector('.viewer-count');
+  let links = [];
+  let index = 0;
+  let touch = null;
+
+  function at(i) { return links[(i + links.length) % links.length]; }
+
+  function show(i) {
+    index = (i + links.length) % links.length;
+    img.src = links[index].href;
+    img.alt = links[index].querySelector('img').alt + ', ' + (index + 1) + ' of ' + links.length;
+    count.textContent = (index + 1) + ' / ' + links.length;
+    /* Load the neighbours, so that the next step is instant. */
+    [1, -1].forEach(function (step) { new Image().src = at(index + step).href; });
+  }
+
+  viewer.addEventListener('click', function (e) {
+    const btn = e.target.closest('[data-step]');
+    if (btn) show(index + Number(btn.dataset.step));
+    else if (e.target !== img) viewer.close();
+  });
+  viewer.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey || links.length < 2) return;
+    const target = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: links.length - 1 }[e.key];
+    if (target === undefined) return;
+    e.preventDefault();
+    show(target);
+  });
+  /* One finger sideways steps. Two fingers zoom, and a zoomed page is moved, not stepped. */
+  viewer.addEventListener('touchstart', function (e) {
+    const zoomed = window.visualViewport && window.visualViewport.scale > 1.05;
+    touch = e.touches.length === 1 && !zoomed ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+  }, { passive: true });
+  viewer.addEventListener('touchend', function (e) {
+    if (!touch || links.length < 2) return;
+    const dx = e.changedTouches[0].clientX - touch.x;
+    const dy = e.changedTouches[0].clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(index + (dx < 0 ? 1 : -1));
+  });
+  viewer.addEventListener('close', function () {
+    img.removeAttribute('src');
+    if (links[index]) links[index].focus();
+  });
+
+  return function (link) {
+    links = Array.from(link.closest('.gallery').querySelectorAll('a'));
+    viewer.classList.toggle('single', links.length < 2);
+    show(links.indexOf(link));
+    viewer.showModal();
+  };
+}
+
 /* One <dialog> per page, filled on demand. */
 function setupProjectDialog(projects) {
   let dialog = document.getElementById('project-dialog');
@@ -139,7 +206,14 @@ function setupProjectDialog(projects) {
     dialog.id = 'project-dialog';
     dialog.setAttribute('aria-labelledby', 'project-dialog-title');
     document.body.appendChild(dialog);
+    const viewImage = createImageViewer();
     dialog.addEventListener('click', function (e) {
+      const shot = e.target.closest('.gallery a');
+      if (shot && !(e.ctrlKey || e.metaKey || e.shiftKey)) {
+        e.preventDefault();
+        viewImage(shot);
+        return;
+      }
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
     dialog.addEventListener('close', function () {
