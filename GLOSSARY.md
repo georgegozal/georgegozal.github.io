@@ -1,6 +1,6 @@
 # Portfolio
 
-A public site that presents George as an Odoo and Python developer to people deciding whether to hire or work with him.
+A public site that presents George as a Python and Odoo developer to people deciding whether to hire or work with him.
 
 ## Language
 
