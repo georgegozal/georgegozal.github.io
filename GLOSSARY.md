@@ -1,6 +1,6 @@
 # Portfolio
 
-A public site that presents George as a Python developer to people deciding whether to hire or work with him.
+A public site that presents George as an Odoo and Python developer to people deciding whether to hire or work with him.
 
 ## Language
 
@@ -33,5 +33,5 @@ The concrete numbers that show a Project's scale or result, such as sites crawle
 _Avoid_: Metrics, KPIs
 
 **Visitor**:
-Anyone reading the site, chiefly someone hiring for Python work.
+Anyone reading the site, chiefly someone hiring for Odoo or Python work.
 _Avoid_: User (reserved for users of the Projects themselves), recruiter (too narrow)

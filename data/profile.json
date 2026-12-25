@@ -1,8 +1,8 @@
 {
   "name": "Giorgi Gozalishvili",
-  "headline": "Python Backend Developer",
+  "headline": "Odoo & Python Developer",
   "focus": "System Integration & Data",
-  "bio": "I build backend systems in Python: REST APIs, integrations with external platforms, ETL pipelines and the automation of business processes — in production for ERP, fintech, automotive and e-commerce companies. I work with Flask, FastAPI, PostgreSQL, Docker and Linux, and I have built large-scale web scraping with Scrapy and Playwright.",
+  "bio": "I build Odoo modules and Python backend systems: custom ERP workflows, REST APIs, integrations with external platforms, ETL pipelines and the automation of business processes — in production for fintech, automotive and e-commerce companies. I work with Odoo (Community and Enterprise), Flask, FastAPI, PostgreSQL, Docker and Linux, and I have built large-scale web scraping with Scrapy and Playwright.",
   "location": "Naples area, Italy",
   "availability": {
     "openToWork": true,
