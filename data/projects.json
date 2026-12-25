@@ -37,12 +37,12 @@
         "The dashboard is an OWL component that reads its data as the logged-in user, so the same record rules apply; managers get counts there, never patient names. Administrators keep standard Odoo.",
         "Mist ships with the website module and each of the other five styles is its own add-on: CSS, fonts and pictures over the same templates, so a style changes the look and layout, never how the site works.",
         "Links in emails change nothing when opened, only when a button is pressed, so email scanners can't cancel a visit.",
-        "Docker Compose setup and about 480 automated tests."
+        "Docker Compose setup and more than 500 automated tests."
       ],
       "stats": [
         "Odoo 19 Community",
         "3 languages",
-        "~480 tests",
+        "500+ tests",
         "6 website styles"
       ],
       "tech": [
@@ -71,7 +71,61 @@
         "odoo-therapy-12.jpg"
       ],
       "imageNote": "Design previews with made-up people and numbers: the home page in Mist, Linen, Moss and Clay, more pages in Mist, then the back office.",
-      "code": null
+      "code": null,
+      "note": "Planned next: a Receptionist role with its own dashboard, a cancellation deadline and late fees set by the practice, and another time or a refund when the therapist cancels."
+    },
+    {
+      "slug": "pet-care-management",
+      "title": "Pet Care Management",
+      "category": "web",
+      "featured": true,
+      "summary": "An Odoo 18 Community app for a business that treats and grooms animals: pets and their health details, appointments, billing and an online account for pet owners.",
+      "features": [
+        "Pets with their owners, microchip number, allergies, medical notes and vaccinations.",
+        "Appointments with doctors and groomers, only at times when they work and are free.",
+        "Email reminders of appointments and of vaccinations that are due.",
+        "Visit outcomes, including no-shows, with an analysis and a printed list of a pet's appointments.",
+        "Sales orders, invoices and payments for the services performed.",
+        "Pet owners log in by invitation to see their pets, vaccinations, appointments and invoices, and to write to staff.",
+        "For Italy: VAT and the veterinarians' pension contribution (ENPAV), separate veterinary invoices to private owners that stay out of e-invoicing, and an export for Sistema Tessera Sanitaria.",
+        "In English and Italian."
+      ],
+      "approach": [
+        "Standard Odoo first, OCA modules second, custom code last: scheduling and billing build on OCA's resource_booking and on normal sales orders.",
+        "Three modules: the core works in any country, and the Italian rules and the owner portal are separate add-ons.",
+        "Four roles (doctor, groomer, receptionist, manager) enforced by access rights, record rules and field groups: groomers and receptionists never see medical notes, and owners see only their own pets.",
+        "Someone who only has the link to an appointment sees its type, date and time, and nothing about the pet or its owner.",
+        "One command starts a demo in Docker with staff, owners, pets, invoices and appointments around today.",
+        "More than 270 automated tests; GitHub Actions runs them on every push, with and without the add-ons.",
+        "Rebuilt from my earlier Odoo 17 version, with a glossary and written records of the main design decisions."
+      ],
+      "stats": [
+        "Odoo 18 Community",
+        "3 modules",
+        "270+ tests",
+        "One-command demo"
+      ],
+      "tech": [
+        "Python",
+        "Odoo 18",
+        "OCA",
+        "PostgreSQL",
+        "QWeb",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "images": [
+        "pet-care-management-1.jpg",
+        "pet-care-management-2.jpg",
+        "pet-care-management-3.jpg",
+        "pet-care-management-4.jpg",
+        "pet-care-management-5.jpg",
+        "pet-care-management-6.jpg",
+        "pet-care-management-7.jpg"
+      ],
+      "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account.",
+      "note": "Planned next: owners make, move and cancel appointments online; later a shop, stock and online payment.",
+      "code": "https://github.com/georgegozal/Pet-Care-Management"
     },
     {
       "slug": "flask-movies",
