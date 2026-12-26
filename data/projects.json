@@ -115,6 +115,7 @@
         "GitHub Actions"
       ],
       "images": [
+        "pet-care-management-8.jpg",
         "pet-care-management-1.jpg",
         "pet-care-management-2.jpg",
         "pet-care-management-3.jpg",
@@ -124,7 +125,7 @@
         "pet-care-management-7.jpg"
       ],
       "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account.",
-      "note": "Planned next: owners make, move and cancel appointments online; later a shop, stock and online payment.",
+      "note": "Planned next: a shop, stock and online payment.",
       "code": "https://github.com/georgegozal/Pet-Care-Management"
     },
     {
