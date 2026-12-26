@@ -87,22 +87,24 @@
         "Visit outcomes, including no-shows, with an analysis and a printed list of a pet's appointments.",
         "Sales orders, invoices and payments for the services performed.",
         "Pet owners log in by invitation to see their pets, vaccinations, appointments and invoices, and to write to staff.",
+        "Owners make, move and cancel appointments online, within limits that the business sets, and both they and staff get an email about each change.",
+        "Grooming records (Pro module): before and after photos for each visit, which owners see too, and notes on coat and style that only staff see.",
         "For Italy: VAT and the veterinarians' pension contribution (ENPAV), separate veterinary invoices to private owners that stay out of e-invoicing, and an export for Sistema Tessera Sanitaria.",
         "In English and Italian."
       ],
       "approach": [
         "Standard Odoo first, OCA modules second, custom code last: scheduling and billing build on OCA's resource_booking and on normal sales orders.",
-        "Three modules: the core works in any country, and the Italian rules and the owner portal are separate add-ons.",
+        "Three public modules: the core works in any country, and the Italian rules and the owner portal are separate add-ons. Pro modules build on them from a private repository.",
         "Four roles (doctor, groomer, receptionist, manager) enforced by access rights, record rules and field groups: groomers and receptionists never see medical notes, and owners see only their own pets.",
         "Someone who only has the link to an appointment sees its type, date and time, and nothing about the pet or its owner.",
         "One command starts a demo in Docker with staff, owners, pets, invoices and appointments around today.",
-        "More than 270 automated tests; GitHub Actions runs them on every push, with and without the add-ons.",
+        "More than 380 automated tests; GitHub Actions runs them on every push, with and without the add-ons.",
         "Rebuilt from my earlier Odoo 17 version, with a glossary and written records of the main design decisions."
       ],
       "stats": [
         "Odoo 18 Community",
-        "3 modules",
-        "270+ tests",
+        "3 public modules + Pro",
+        "380+ tests",
         "One-command demo"
       ],
       "tech": [
@@ -115,17 +117,18 @@
         "GitHub Actions"
       ],
       "images": [
-        "pet-care-management-8.jpg",
-        "pet-care-management-1.jpg",
-        "pet-care-management-9.jpg",
-        "pet-care-management-3.jpg",
-        "pet-care-management-4.jpg",
-        "pet-care-management-5.jpg",
-        "pet-care-management-6.jpg",
-        "pet-care-management-7.jpg"
+        "pet-care-management-10.jpg",
+        "pet-care-management-11.jpg",
+        "pet-care-management-12.jpg",
+        "pet-care-management-13.jpg",
+        "pet-care-management-14.jpg",
+        "pet-care-management-15.jpg",
+        "pet-care-management-16.jpg",
+        "pet-care-management-17.jpg",
+        "pet-care-management-18.jpg"
       ],
-      "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account.",
-      "note": "Planned next: a shop, stock and online payment.",
+      "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account. The grooming record and its photos are from the Pro module.",
+      "note": "The code of the Pro module is not in the public repository.",
       "code": "https://github.com/georgegozal/Pet-Care-Management"
     },
     {
