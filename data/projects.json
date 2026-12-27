@@ -82,6 +82,7 @@
       "summary": "An Odoo 18 Community app for a business that treats and grooms animals: pets and their health details, appointments, billing and an online account for pet owners.",
       "features": [
         "Pets with their owners, microchip number, allergies, medical notes and vaccinations.",
+        "Ready to use from the start: common species, breeds, colors and vaccination types are included, and managers can rename, archive or add to them.",
         "Appointments with doctors and groomers, only at times when they work and are free.",
         "Email reminders of appointments and of vaccinations that are due.",
         "Visit outcomes, including no-shows, with an analysis and a printed list of a pet's appointments.",
@@ -98,13 +99,13 @@
         "Four roles (doctor, groomer, receptionist, manager) enforced by access rights, record rules and field groups: groomers and receptionists never see medical notes, and owners see only their own pets.",
         "Someone who only has the link to an appointment sees its type, date and time, and nothing about the pet or its owner.",
         "One command starts a demo in Docker with staff, owners, pets, invoices and appointments around today.",
-        "More than 380 automated tests; GitHub Actions runs them on every push, with and without the add-ons.",
+        "More than 390 automated tests; GitHub Actions runs them on every push, with and without the add-ons.",
         "Rebuilt from my earlier Odoo 17 version, with a glossary and written records of the main design decisions."
       ],
       "stats": [
         "Odoo 18 Community",
         "3 public modules + Pro",
-        "380+ tests",
+        "390+ tests",
         "One-command demo"
       ],
       "tech": [
