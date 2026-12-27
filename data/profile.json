@@ -16,15 +16,15 @@
     {
       "label": "Python Developer",
       "files": [
-        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Python_Developer.pdf" },
-        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Python_Developer.pdf" }
+        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Esposito_Python_Developer.pdf" },
+        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Esposito_Python_Developer.pdf" }
       ]
     },
     {
       "label": "Odoo Developer",
       "files": [
-        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" },
-        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" }
+        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Esposito_Odoo_Developer.pdf" },
+        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Esposito_Odoo_Developer.pdf" }
       ]
     }
   ],
