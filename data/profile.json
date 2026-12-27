@@ -14,14 +14,18 @@
   },
   "cvs": [
     {
-      "label": "Download CV",
-      "note": "Python Developer · Italian",
-      "file": "static/cv/CV_Giorgi_Gozalishvili_Python_Developer.pdf"
+      "label": "Python Developer",
+      "files": [
+        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Python_Developer.pdf" },
+        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Python_Developer.pdf" }
+      ]
     },
     {
-      "label": "Odoo CV",
-      "note": "Odoo Developer · Italian",
-      "file": "static/cv/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf"
+      "label": "Odoo Developer",
+      "files": [
+        { "lang": "en", "label": "English", "file": "static/cv/en/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" },
+        { "lang": "it", "label": "Italiano", "file": "static/cv/it/CV_Giorgi_Gozalishvili_Odoo_Developer.pdf" }
+      ]
     }
   ],
   "contact": {

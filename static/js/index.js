@@ -1,5 +1,36 @@
 'use strict';
 
+/* One button that opens a menu: a row per CV, with a download link for each language. */
+function cvMenu(cvs) {
+  const rows = (cvs || []).map(function (cv) {
+    const files = (cv.files || []).map(function (f) {
+      const href = safeUrl(f.file);
+      if (!href) return '';
+      /* The PDFs share a name across languages, so the saved copy gets the language added. */
+      const saveAs = href.split('/').pop().replace(/\.pdf$/i, '_' + String(f.lang).toUpperCase() + '.pdf');
+      return '<a href="' + esc(href) + '" download="' + esc(saveAs) + '" aria-label="' + esc(cv.label) +
+        ' CV, ' + esc(f.label) + '">' + esc(f.label) + '</a>';
+    }).join('');
+    return files ? '<div class="cv-row"><span>' + esc(cv.label) + '</span>' + files + '</div>' : '';
+  }).join('');
+  return rows ? '<details class="cv-menu"><summary class="btn btn-primary">Download CV</summary>' +
+    '<div class="cv-panel">' + rows + '</div></details>' : '';
+}
+
+/* Close the menu after a choice, on a click elsewhere, or with Escape. */
+function setupCvMenu() {
+  const menu = document.querySelector('.cv-menu');
+  if (!menu) return;
+  document.addEventListener('click', function (e) {
+    if (!menu.contains(e.target) || e.target.closest('a')) menu.open = false;
+  });
+  menu.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+}
+
 function renderHero(profile) {
   document.getElementById('name').textContent = profile.name;
   document.getElementById('headline').textContent = profile.headline;
@@ -14,13 +45,7 @@ function renderHero(profile) {
   }
 
   const links = profile.links || {};
-  const buttons = [];
-  (profile.cvs || []).forEach(function (cv, i) {
-    const href = safeUrl(cv.file);
-    if (!href) return;
-    buttons.push('<a class="btn ' + (i === 0 ? 'btn-primary' : 'btn-outline-light') + '" href="' + esc(href) +
-      '" download title="' + esc(cv.note) + '">' + esc(cv.label) + '</a>');
-  });
+  const buttons = [cvMenu(profile.cvs)];
   if (safeUrl(links.linkedin)) {
     buttons.push('<a class="btn btn-outline-light" href="' + esc(safeUrl(links.linkedin)) + '" target="_blank" rel="noopener">LinkedIn</a>');
   }
@@ -28,6 +53,7 @@ function renderHero(profile) {
     buttons.push('<a class="btn btn-outline-light" href="' + esc(safeUrl(links.github)) + '" target="_blank" rel="noopener">GitHub</a>');
   }
   document.getElementById('hero-actions').innerHTML = buttons.join('');
+  setupCvMenu();
 }
 
 function renderLanguagesAndCerts(profile) {

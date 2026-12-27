@@ -46,7 +46,7 @@ Only your own work goes in Projects. Work for employers and clients goes in `exp
 
 - **Profile, CV buttons, languages, certificates:** `data/profile.json`.
 - **Open-to-work badge:** set `availability.openToWork` to `false` to hide it.
-- **CVs:** `static/cv/`. These are public copies with phone and email removed. Never put the originals here.
+- **CVs:** `static/cv/<language>/` (`en`, `it`), listed under `cvs` in `data/profile.json` with one file per language. These are public copies: the email is fine, but remove the phone number.
 - **Skills:** `data/skills.json`.
 - **Roles:** `data/experience.json`. Each role has a one-line `summary` and `highlights`; `type` is e.g. `Full-time` or `Internship`. Dates are `YYYY-MM` (or `YYYY`); `"end": null` means the role is current.
 
@@ -66,7 +66,7 @@ Then open http://localhost:8000. Opening the HTML files directly from disk does 
 
 - Every page sets a Content Security Policy that only allows the site's own scripts, styles and images, and lets only the contact form talk to Formspree.
 - Content from the JSON files is HTML-escaped before it is shown, and links must be `http(s)` or local paths.
-- No email address, phone number, API key or client code is stored in this repo. Everything here is public.
+- The only email address is the one inside the CV PDFs. No phone number, API key or client code is stored in this repo. Everything here is public.
 
 ## Publishing (GitHub Pages)
 
