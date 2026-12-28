@@ -405,8 +405,10 @@
         "keyring"
       ],
       "images": [
-        "sshelf-1.jpg"
+        "sshelf-2.jpg",
+        "sshelf-3.jpg"
       ],
+      "imageNote": "Screenshots with made-up connections and terminal output.",
       "note": "Built with AI coding tools; I set the feature set, architecture and UI.",
       "code": "https://github.com/georgegozal/sshelf"
     },
