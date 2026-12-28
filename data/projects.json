@@ -299,7 +299,9 @@
         "Redis",
         "Docker Compose"
       ],
-      "images": [],
+      "images": [
+        "scrapy-crawler-1.jpg"
+      ],
       "code": null
     },
     {
