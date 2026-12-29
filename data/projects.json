@@ -90,6 +90,7 @@
         "Pet owners log in by invitation to see their pets, vaccinations, appointments and invoices, and to write to staff.",
         "Owners make, move and cancel appointments online, within limits that the business sets, and both they and staff get an email about each change.",
         "Grooming records (Pro module): before and after photos for each visit, which owners see too, and notes on coat and style that only staff see.",
+        "WhatsApp (Pro module, in testing): reminders for owners who agreed to them, with email as the fallback, and a shared inbox in Odoo where staff answer. Replying STOP ends them.",
         "For Italy: VAT and the veterinarians' pension contribution (ENPAV), separate veterinary invoices to private owners that stay out of e-invoicing, and an export for Sistema Tessera Sanitaria.",
         "In English and Italian."
       ],
@@ -126,10 +127,13 @@
         "pet-care-management-15.jpg",
         "pet-care-management-16.jpg",
         "pet-care-management-17.jpg",
-        "pet-care-management-18.jpg"
+        "pet-care-management-18.jpg",
+        "pet-care-management-19.jpg",
+        "pet-care-management-20.jpg",
+        "pet-care-management-21.jpg"
       ],
-      "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account. The grooming record and its photos are from the Pro module.",
-      "note": "The code of the Pro module is not in the public repository.",
+      "imageNote": "Screenshots from the demo, with made-up people and pets: the staff's screens first, then the pet owner's account, and WhatsApp last. The grooming record with its photos and the WhatsApp chats are from the Pro modules.",
+      "note": "The code of the Pro modules is not in the public repository.",
       "code": "https://github.com/georgegozal/Pet-Care-Management"
     },
     {
